@@ -104,9 +104,9 @@ O objetivo do MVP é provar que **o idoso usa sozinho e a família fica sabendo 
 - README com problema, como rodar, link da demo, link do vídeo, arquitetura e como testar as regras de alerta.
 - **Entrega até 30/11/2026, 23:59. Congelamento:** nenhum commit depois disso até a final.
 
-## Falta (escolha do dono)
+## Vídeo
 
-- Link do vídeo no README.
+- Vídeo do pitch (2:30): https://youtu.be/Wbm43mVelio (também no README, em "Links").
 
 ## Como trabalhar neste repositório
 
