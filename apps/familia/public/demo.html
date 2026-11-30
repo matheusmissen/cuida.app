@@ -34,6 +34,10 @@
         --pessego-borda: #f0cbae;
         --pessego-icone: #7a3a10;
         --alerta-texto: #5a2306;
+        --alerta-forte: #b4470f;
+        --amarelo: #fbf1d3;
+        --amarelo-borda: #ead9a0;
+        --amarelo-texto: #5e4a0c;
       }
       * { box-sizing: border-box; margin: 0; }
       html, body { height: 100%; }
@@ -77,35 +81,51 @@
         font-size: 15px;
       }
       .conta code { font-family: inherit; font-weight: 700; color: var(--primaria-escura); }
-      ol.roteiro { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
-      ol.roteiro li {
+      /* Roteiro: cartões brancos (Variação E), um por passo, com "Faça" e "Veja". */
+      .roteiro-topo { list-style: none; cursor: default; margin-top: 16px; }
+      .roteiro-topo::-webkit-details-marker { display: none; }
+      .roteiro-topo .cap { margin-top: 0; }
+      .roteiro-topo h2 { font-family: Nunito, sans-serif; font-size: 24px; line-height: 1.15; margin: 2px 0 6px; }
+      .legenda { font-size: 14px; color: var(--suave); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+      .legenda .par { white-space: nowrap; }
+      ol.roteiro { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+      .passo {
         background: var(--superficie);
         border: 1.5px solid var(--borda);
-        border-radius: 18px;
-        padding: 10px 12px 10px 48px;
-        position: relative;
+        border-radius: 26px;
+        padding: 14px 16px;
         font-size: 15px;
       }
-      ol.roteiro li::before {
-        counter-increment: passo;
-        content: counter(passo);
-        position: absolute;
-        left: 12px;
-        top: 10px;
-        width: 26px;
-        height: 26px;
-        border-radius: 13px;
+      .passo-titulo { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+      .passo-titulo .num {
+        flex: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 15px;
         background: var(--primaria);
         color: #fff;
         font-family: Nunito, sans-serif;
-        font-size: 14px;
+        font-size: 16px;
         display: grid;
         place-items: center;
       }
-      ol.roteiro { counter-reset: passo; }
-      ol.roteiro li h2 { font-family: Nunito, sans-serif; font-size: 17px; line-height: 1.2; margin-bottom: 4px; }
-      ol.roteiro li p { margin-top: 3px; }
-      .onde { font-family: Nunito, sans-serif; font-size: 13px; padding: 2px 8px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
+      .passo-titulo h3 { font-family: Nunito, sans-serif; font-size: 18px; line-height: 1.2; }
+      .bloco-rotulo { font-family: Nunito, sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--suave); margin-bottom: 6px; }
+      .acao { display: grid; grid-template-columns: 68px 1fr; gap: 10px; align-items: start; }
+      .acao + .acao { margin-top: 8px; }
+      .separador { border: 0; border-top: 1px solid var(--borda); margin: 12px 0; }
+      .nota {
+        background: var(--amarelo);
+        border: 1.5px solid var(--amarelo-borda);
+        color: var(--amarelo-texto);
+        border-radius: 18px;
+        padding: 8px 12px;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+      .forte-alerta { color: var(--alerta-forte); }
+      .onde { font-family: Nunito, sans-serif; font-size: 13px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; text-align: center; }
+      .acao .onde { display: block; margin-top: 1px; }
       .onde.familia { background: var(--menta); color: var(--primaria-escura); border: 1px solid var(--menta-borda); }
       .onde.idoso { background: var(--pessego); color: var(--pessego-icone); border: 1px solid var(--pessego-borda); }
       .rodape { font-size: 13px; color: var(--suave); margin-top: 10px; }
@@ -145,12 +165,15 @@
       @media (max-width: 1000px) {
         .pagina { display: block; padding: 0; }
         .lado { padding: 12px 16px 6px; }
-        .lado h1, .lado .cap, .lado .aviso { display: none; }
+        .lado h1, .lado > .cap, .lado .aviso { display: none; }
         .marca { font-size: 26px; }
         .marca svg { width: 32px; height: 32px; }
         .conta { margin-top: 8px; padding: 8px 12px; font-size: 14px; }
         .celulares { position: static; }
-        .lado details > summary { cursor: pointer; font-family: Nunito, sans-serif; font-size: 18px; margin-top: 8px; color: var(--primaria); }
+        .roteiro-topo { cursor: pointer; margin-top: 10px; }
+        .roteiro-topo h2 { font-size: 20px; color: var(--primaria); }
+        .roteiro-topo h2::after { content: ' ▸'; }
+        details[open] > .roteiro-topo h2::after { content: ' ▾'; }
         .abas {
           display: flex;
           gap: 6px;
@@ -200,34 +223,47 @@
           Entre no app da família com <code>jurados@example.com</code> e a senha do formulário de envio. Dados fictícios.
         </div>
         <details open id="roteiro">
-          <summary>Roteiro em 4 passos</summary>
+          <summary class="roteiro-topo">
+            <div class="cap">Teste guiado</div>
+            <h2>Roteiro em 4 passos</h2>
+            <div class="legenda"><span class="par"><span class="onde familia">Família</span> celular do responsável</span> · <span class="par"><span class="onde idoso">Idoso</span> celular do idoso</span></div>
+          </summary>
           <ol class="roteiro">
-            <li>
-              <h2>Conecte os dois celulares</h2>
-              <p><b>Faça:</b> <span class="onde familia">Família</span> toque em "Conectar o celular" e depois em
-                "Mostrar o código". <span class="onde idoso">Idoso</span> digite os 4 números e toque em "Entrar".</p>
-              <p><b>Veja:</b> <span class="onde idoso">Idoso</span> toque em "Começar" e o check-in do dia abre
-                (se aparecer "Quer receber os avisos?", toque em "Agora não").</p>
+            <li class="passo">
+              <div class="passo-titulo"><span class="num">1</span><h3>Conecte os dois celulares</h3></div>
+              <div class="bloco-rotulo">FAÇA</div>
+                <div class="acao"><span class="onde familia">Família</span><span>Toque em "Conectar o celular" e depois em "Mostrar o código".</span></div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Digite os 4 números e toque em "Entrar".</span></div>
+              <hr class="separador" />
+              <div class="bloco-rotulo">VEJA</div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Toque em "Começar" e o check-in do dia abre.</span></div>
+              <div class="nota">Se aparecer "Quer receber os avisos?", toque em "Agora não".</div>
             </li>
-            <li>
-              <h2>"Não estou bem"</h2>
-              <p><b>Faça:</b> <span class="onde idoso">Idoso</span> toque em "Mal", de novo em "Mal" e em
-                "Está certo". A Lia entra na conversa: diga ou escreva "tô quentinha".</p>
-              <p><b>Veja:</b> <span class="onde familia">Família</span> chega o alerta vermelho de febre, para todo
-                o grupo.</p>
+            <li class="passo">
+              <div class="passo-titulo"><span class="num">2</span><h3>"Não estou bem"</h3></div>
+              <div class="bloco-rotulo">FAÇA</div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Toque em "Mal", de novo em "Mal" e em "Está certo". A Lia entra na conversa: diga ou escreva "tô quentinha".</span></div>
+              <hr class="separador" />
+              <div class="bloco-rotulo">VEJA</div>
+                <div class="acao"><span class="onde familia">Família</span><span>Chega o alerta <b class="forte-alerta">vermelho</b> de febre, para todo o grupo.</span></div>
             </li>
-            <li>
-              <h2>Hora do remédio</h2>
-              <p><b>Faça:</b> <span class="onde familia">Família</span> em Remédios, cadastre um remédio para daqui a
-                2 minutos. Quando o alarme aparecer no <span class="onde idoso">Idoso</span>, não toque em nada.</p>
-              <p><b>Veja:</b> <span class="onde familia">Família</span> 1 a 2 minutos depois, o responsável recebe o
-                alerta laranja. Toque em "Tomei" no <span class="onde idoso">Idoso</span>, e o alerta some sozinho.</p>
+            <li class="passo">
+              <div class="passo-titulo"><span class="num">3</span><h3>Hora do remédio</h3></div>
+              <div class="bloco-rotulo">FAÇA</div>
+                <div class="acao"><span class="onde familia">Família</span><span>Em Remédios, cadastre um remédio para daqui a 2 minutos.</span></div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Quando o alarme aparecer, não toque em nada.</span></div>
+              <hr class="separador" />
+              <div class="bloco-rotulo">VEJA</div>
+                <div class="acao"><span class="onde familia">Família</span><span>1 a 2 minutos depois, o responsável recebe o alerta <b>laranja</b>.</span></div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Toque em "Tomei" e o alerta some sozinho.</span></div>
             </li>
-            <li>
-              <h2>"Preciso de ajuda"</h2>
-              <p><b>Faça:</b> <span class="onde idoso">Idoso</span> toque em "Preciso de ajuda" e espere 5 segundos
-                (ou toque em "Avisar agora").</p>
-              <p><b>Veja:</b> <span class="onde familia">Família</span> chega o alerta urgente para todo o grupo.</p>
+            <li class="passo">
+              <div class="passo-titulo"><span class="num">4</span><h3>"Preciso de ajuda"</h3></div>
+              <div class="bloco-rotulo">FAÇA</div>
+                <div class="acao"><span class="onde idoso">Idoso</span><span>Toque em "Preciso de ajuda" e espere 5 segundos (ou toque em "Avisar agora").</span></div>
+              <hr class="separador" />
+              <div class="bloco-rotulo">VEJA</div>
+                <div class="acao"><span class="onde familia">Família</span><span>Chega o alerta <b class="forte-alerta">urgente</b> para todo o grupo.</span></div>
             </li>
           </ol>
           <p class="rodape">
