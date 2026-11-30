@@ -19,6 +19,7 @@ Todos os dados são fictícios. "Dona Maria" não existe.
 
    Se quiser mostrar a tela de consentimento no primeiro acesso, troque `v_ja_consentiu` para `false` no início do script. Aí o alerta só chega à Bruna depois que a Dona Maria concordar com "mostrar para a família".
 3. Rode o script de novo perto da avaliação: sem celular conectado, cada remédio vencido vira um alerta, e eles se acumulam.
+   Para o painel não acumular alertas durante a avaliação, um agendamento no banco (`limpar-alertas-demo`, a cada hora) resolve sozinho os alertas **só da conta dos jurados** que estão abertos há mais de 2 horas.
 4. Antes de rodar, cadastre um remédio para daqui a 2 ou 3 minutos (Remédios → Adicionar), para o alarme tocar durante a gravação.
 5. Use duas telas: o app da família num navegador e o app do idoso em outro (ou no celular, instalado).
 6. Para a cena do pedido médico, tenha à mão um papel fictício, por exemplo: "Retorno com Dra. Ana, hematologia, em 30 dias. Levar hemograma."
