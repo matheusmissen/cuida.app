@@ -12,8 +12,8 @@ Projeto da trilha **Saúde e bem-estar** do Hack Brasil 2026.
   - **os dois apps lado a lado, com o roteiro: https://cuida-app-familia.vercel.app/demo** (no celular, um app por vez, com abas)
   - app da família: https://cuida-app-familia.vercel.app
   - app do idoso: https://cuida-app-idoso.vercel.app
-- **Conta de demonstração** (app da família): `jurados@example.com`. A senha vai no formulário de envio do Hack Brasil.
-- **Vídeo**: _a definir_
+- **Vídeo do pitch (2:30)**: https://youtu.be/Wbm43mVelio
+- **Conta de demonstração** (app da família): `jurados@example.com`, senha informada no formulário de inscrição.
 - **Roteiro da demo e passo a passo para os jurados**: [`docs/demo.md`](docs/demo.md)
 - **O que o MVP faz** (fonte oficial): [`docs/PRD.md`](docs/PRD.md). **Visual**: [`docs/design.md`](docs/design.md).
 
