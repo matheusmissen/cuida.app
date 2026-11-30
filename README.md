@@ -19,7 +19,7 @@ Projeto da trilha **Saúde e bem-estar** do Hack Brasil 2026.
 
 ## O problema
 
-Cerca de 5,8 milhões de idosos moram sozinhos no Brasil. Eles esquecem remédios e nem sempre contam à família que estão mal. Para quem trata uma doença grave, como leucemia, uma febre não percebida pode virar internação. A família, longe, não sabe se o remédio foi tomado nem como a pessoa está.
+Mais de 5,6 milhões de idosos moram sozinhos no Brasil (IBGE, Censo 2022). Eles esquecem remédios e nem sempre contam à família que estão mal. Para quem trata uma doença grave, como leucemia, uma febre não percebida pode virar internação. A família, longe, não sabe se o remédio foi tomado nem como a pessoa está.
 
 O objetivo do MVP é provar duas coisas: **o idoso usa sozinho**, e **a família fica sabendo quando algo sai do normal**.
 
