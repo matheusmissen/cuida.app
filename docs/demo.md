@@ -39,14 +39,25 @@ Todos os dados são fictícios. "Dona Maria" não existe.
 
 ## Para os jurados
 
-1. Abra https://cuida-app-familia.vercel.app/demo: os dois apps aparecem lado a lado, com este roteiro ao lado (no celular, um de cada vez, com abas). No app da família, entre com a conta de demonstração (os dados de acesso vão no formulário de envio).
-2. Toque em "Conectar o celular" e depois em "Mostrar o código".
-3. Abra o app do idoso em outra aba, ou no celular, e digite o código.
-Sem conectar nenhum celular, dá para ver o fluxo principal: quando um remédio vence sem "Tomei", o Lucas (a conta de demonstração) recebe o alerta laranja em até 1 minuto; se ninguém agir, 1 minuto depois o alerta sobe para o grupo e a tela do alerta mostra "Bruna (neta) · avisada às …".
+Abra https://cuida-app-familia.vercel.app/demo: os dois apps aparecem lado a lado, com este roteiro (no celular, um de cada vez, com abas). No app da família, entre com a conta de demonstração (os dados de acesso vão no formulário de envio).
 
-4. Faça o check-in, converse com a Lia e espere o próximo remédio. Os alertas chegam no painel da família em até 1 minuto.
-5. No alarme, "Lembrar em 10 minutos" faz o lembrete voltar como notificação, mesmo com o app fechado (se as notificações estiverem ligadas). A família continua sendo avisada no tempo normal: adiar não é tomar.
-6. Em Arquivos, envie uma receita ou um pedido médico (foto ou PDF fictício). A Lia só sugere; nada vira alarme ou consulta sem a família conferir.
+**1. Conecte os dois celulares**
+- Faça: **Família**, toque em "Conectar o celular" e depois em "Mostrar o código". **Idoso**, digite os 4 números e toque em "Entrar".
+- Veja: no **Idoso**, toque em "Começar" e o check-in do dia abre (se aparecer "Quer receber os avisos?", toque em "Agora não").
+
+**2. "Não estou bem"**
+- Faça: **Idoso**, toque em "Mal", de novo em "Mal" e em "Está certo". A Lia entra na conversa: diga ou escreva "tô quentinha".
+- Veja: **Família**, chega o alerta vermelho de febre, para todo o grupo.
+
+**3. Hora do remédio**
+- Faça: **Família**, em Remédios, cadastre um remédio para daqui a 2 minutos. Quando o alarme aparecer no **Idoso**, não toque em nada.
+- Veja: **Família**, 1 a 2 minutos depois, o responsável recebe o alerta laranja. Toque em "Tomei" no **Idoso**, e o alerta some sozinho.
+
+**4. "Preciso de ajuda"**
+- Faça: **Idoso**, toque em "Preciso de ajuda" e espere 5 segundos (ou toque em "Avisar agora").
+- Veja: **Família**, chega o alerta urgente para todo o grupo.
+
+<sub>Modo demonstração: todos os tempos em 1 minuto. Os alertas automáticos das 8h, 12h e 20h também aparecem sozinhos no painel.</sub>
 
 A conta de demonstração não pode ser apagada (o botão "Apagar minha conta" não aparece nela, e o servidor também recusa).
 

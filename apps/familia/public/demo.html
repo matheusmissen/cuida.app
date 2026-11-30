@@ -103,10 +103,12 @@
         place-items: center;
       }
       ol.roteiro { counter-reset: passo; }
+      ol.roteiro li h2 { font-family: Nunito, sans-serif; font-size: 17px; line-height: 1.2; margin-bottom: 4px; }
+      ol.roteiro li p { margin-top: 3px; }
       .onde { font-family: Nunito, sans-serif; font-size: 13px; padding: 2px 8px; border-radius: 999px; margin-right: 4px; white-space: nowrap; }
       .onde.familia { background: var(--menta); color: var(--primaria-escura); border: 1px solid var(--menta-borda); }
       .onde.idoso { background: var(--pessego); color: var(--pessego-icone); border: 1px solid var(--pessego-borda); }
-      .rodape { font-size: 13px; color: var(--suave); margin-top: 12px; }
+      .rodape { font-size: 13px; color: var(--suave); margin-top: 10px; }
 
       .celulares { display: flex; gap: 28px; align-items: flex-start; }
       .celular { display: flex; flex-direction: column; align-items: center; gap: 8px; }
@@ -198,48 +200,42 @@
           Entre no app da família com <code>jurados@example.com</code> e a senha do formulário de envio. Dados fictícios.
         </div>
         <details open id="roteiro">
-          <summary>Roteiro (cerca de 5 minutos)</summary>
+          <summary>Roteiro em 4 passos</summary>
           <ol class="roteiro">
             <li>
-              <span class="onde familia">Família</span> Entre com a conta acima. O painel da Dona Maria abre em
-              <b>modo demonstração</b>: todos os tempos em 1 minuto.
+              <h2>Conecte os dois celulares</h2>
+              <p><b>Faça:</b> <span class="onde familia">Família</span> toque em "Conectar o celular" e depois em
+                "Mostrar o código". <span class="onde idoso">Idoso</span> digite os 4 números e toque em "Entrar".</p>
+              <p><b>Veja:</b> <span class="onde idoso">Idoso</span> toque em "Começar" e o check-in do dia abre
+                (se aparecer "Quer receber os avisos?", toque em "Agora não").</p>
             </li>
             <li>
-              <span class="onde familia">Família</span> Sem fazer nada: quando um remédio vence (8h, 12h e 20h), o
-              Lucas recebe o <b>alerta laranja</b> em até 1 minuto. Um minuto depois, o alerta sobe para o grupo:
-              abra o alerta e veja <b>"Bruna (neta)"</b> em "Quem foi avisado".
+              <h2>"Não estou bem"</h2>
+              <p><b>Faça:</b> <span class="onde idoso">Idoso</span> toque em "Mal", de novo em "Mal" e em
+                "Está certo". A Lia entra na conversa: diga ou escreva "tô quentinha".</p>
+              <p><b>Veja:</b> <span class="onde familia">Família</span> chega o alerta vermelho de febre, para todo
+                o grupo.</p>
             </li>
             <li>
-              <span class="onde familia">Família</span> Toque em <b>"Conectar o celular"</b> e depois em
-              <b>"Mostrar o código"</b>. <span class="onde idoso">Idoso</span> Digite os 4 números e toque em
-              "Entrar".
+              <h2>Hora do remédio</h2>
+              <p><b>Faça:</b> <span class="onde familia">Família</span> em Remédios, cadastre um remédio para daqui a
+                2 minutos. Quando o alarme aparecer no <span class="onde idoso">Idoso</span>, não toque em nada.</p>
+              <p><b>Veja:</b> <span class="onde familia">Família</span> 1 a 2 minutos depois, o responsável recebe o
+                alerta laranja. Toque em "Tomei" no <span class="onde idoso">Idoso</span>, e o alerta some sozinho.</p>
             </li>
             <li>
-              <span class="onde idoso">Idoso</span> Toque em "Começar". No check-in, toque em <b>"Mal"</b>, de novo
-              em "Mal" e em "Está certo". Diga ou escreva para a Lia: <b>"tô quentinha"</b>.
-              <span class="onde familia">Família</span> Chega o alerta vermelho de febre.
-            </li>
-            <li>
-              <span class="onde familia">Família</span> Em Remédios, cadastre um remédio para daqui a 2 minutos.
-              <span class="onde idoso">Idoso</span> O alarme aparece: toque em <b>"Tomei"</b> ou em "Lembrar em 10
-              minutos" (adiar não é tomar: a família continua sendo avisada).
-            </li>
-            <li>
-              <span class="onde idoso">Idoso</span> Toque em <b>"Preciso de ajuda"</b>: há 5 segundos para cancelar.
-              <span class="onde familia">Família</span> Todo o grupo recebe a emergência.
-            </li>
-            <li>
-              <span class="onde familia">Família</span> Em Arquivos, envie a foto de uma receita ou de um pedido
-              médico fictício. A Lia só sugere: nada vira alarme ou consulta sem a família conferir.
-            </li>
-            <li>
-              <span class="onde idoso">Idoso</span> No fim da tela, <b>"Minha privacidade"</b>: as permissões e quem
-              acompanha a Dona Maria.
+              <h2>"Preciso de ajuda"</h2>
+              <p><b>Faça:</b> <span class="onde idoso">Idoso</span> toque em "Preciso de ajuda" e espere 5 segundos
+                (ou toque em "Avisar agora").</p>
+              <p><b>Veja:</b> <span class="onde familia">Família</span> chega o alerta urgente para todo o grupo.</p>
             </li>
           </ol>
           <p class="rodape">
-            No computador, o navegador pede o microfone para falar com a Lia; se preferir, escreva. Se outra
-            pessoa conectar o celular depois, o anterior é desconectado. Os apps também abrem sozinhos:
+            Modo demonstração: todos os tempos em 1 minuto. Os alertas automáticos das 8h, 12h e 20h também
+            aparecem sozinhos no painel.
+          </p>
+          <p class="rodape">
+            Os apps também abrem sozinhos:
             <a href="/" target="_blank" rel="noopener">família</a> ·
             <a id="linkIdoso" href="https://cuida-app-idoso.vercel.app/" target="_blank" rel="noopener">idoso</a>.
           </p>
