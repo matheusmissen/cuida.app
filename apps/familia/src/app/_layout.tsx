@@ -13,6 +13,7 @@ import { lerConvitePendente } from '@/lib/grupo';
 import { registrarPush } from '@/lib/push';
 import { SessaoProvider, useSessao } from '@/lib/sessao';
 import { AceitarTermos } from '@/components/termos';
+import { ErroBoundary } from '@/components/erro-boundary';
 import { useTermos } from '@/lib/termos';
 
 function Rotas() {
@@ -98,7 +99,9 @@ export default function Layout() {
     <SessaoProvider>
       <PacienteProvider>
         <StatusBar style="dark" />
-        <Rotas />
+        <ErroBoundary>
+          <Rotas />
+        </ErroBoundary>
       </PacienteProvider>
     </SessaoProvider>
   );

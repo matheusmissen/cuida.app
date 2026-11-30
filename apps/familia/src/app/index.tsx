@@ -133,7 +133,8 @@ function PainelDoDia({ pacienteId }: { pacienteId: string }) {
     supabase.rpc('gerar_doses_hoje', { p_paciente: pacienteId }).then(() => carregar());
     // Alertas e doses chegam em tempo real (o Realtime respeita o RLS).
     const canal = supabase
-      .channel(`painel-${pacienteId}`)
+      // Nome único por montagem: ao voltar rápido para o painel, o canal antigo ainda pode existir.
+      .channel(`painel-${pacienteId}-${Date.now()}-${Math.random().toString(36).slice(2)}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'alertas', filter: `paciente_id=eq.${pacienteId}` }, carregar)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'doses', filter: `paciente_id=eq.${pacienteId}` }, carregar)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'checkins', filter: `paciente_id=eq.${pacienteId}` }, carregar)
