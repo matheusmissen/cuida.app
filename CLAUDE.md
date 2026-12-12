@@ -113,6 +113,6 @@ O objetivo do MVP é provar que **o idoso usa sozinho e a família fica sabendo 
 
 - Fatias pequenas de ponta a ponta; teste antes da próxima. Lógica pura em `packages/*` ou `_shared/`, com testes (`npm test`); `npm run typecheck` checa os dois apps e as Edge Functions.
 - Para ver uma tela: `EXPO_OFFLINE=1` com variáveis falsas, `npx expo export --platform web`, servir `dist/` e fotografar com Playwright (simulando o banco quando precisar). `npx expo install` precisa de `EXPO_OFFLINE=1` neste ambiente.
-- Dados de saúde são sensíveis (LGPD): nada de dados reais em seeds, logs ou commits. Antes de cada commit, confira que nenhuma chave ou `.env` entrou no diff.
+- Dados de saúde são sensíveis (LGPD): nada de dados reais em seeds, logs ou commits. Antes de cada commit, rode `npm run checar:segredos` (o CI também roda). **`docs/seguranca-e-lgpd.md` descreve que dados vão para onde, os segredos e os riscos conhecidos: ao mudar uma integração, um segredo, o que vai para a IA ou o que é registrado em log, atualize esse documento.**
 - Textos de interface em português do Brasil, simples, como se falasse com a família; código e tabelas em português, como estão.
 - A tabela `checkins` tem mais campos do que os citados aqui; a migration é a fonte da verdade.

@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Nenhum segredo no repositório
+        run: node scripts/checar-segredos.mjs
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
