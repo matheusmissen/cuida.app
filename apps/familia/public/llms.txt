@@ -1,0 +1,21 @@
+# Cuida
+
+> O Cuida é uma cuidadora virtual para idosos que moram sozinhos: lembra os remédios com alarme e voz, faz o check-in diário com 6 rostinhos e avisa a família quando algo sai do normal. É um web app instalável (PWA), em português, que funciona no celular sem loja de apps.
+
+São dois apps:
+
+- **App do idoso:** letras e botões grandes, sem menus, entrada com código de 4 números (sem senha). Check-in diário "Como você está hoje?" com 6 rostinhos e a assistente de voz Lia; alarme de remédio em tela cheia com voz e botão "Tomei"; botão "Preciso de ajuda" sempre na tela.
+- **App da família:** painel do dia em tempo real, cadastro de remédios, leitura de receitas e pedidos médicos por IA (a família confere antes de salvar), consultas com lembretes, grupo de cuidado e notificações por web push.
+
+Preço: 30 dias grátis e, depois, R$ 39 por mês (assinatura mensal).
+
+Os alertas são decididos por regras testadas, nunca pela IA. Um alerta importante vai primeiro ao responsável; se ninguém agir em 15 minutos, todo o grupo é avisado. Emergências vão para todos na hora. Consentimento separado por finalidade (LGPD), dados em servidores em São Paulo, sem venda de dados.
+
+Projeto da trilha Saúde e bem-estar do Hack Brasil 2026.
+
+## Páginas
+
+- [Sobre o Cuida](https://cuida-app-familia.vercel.app/sobre): o que é, como funciona, quando a família é avisada e perguntas frequentes
+- [Demonstração](https://cuida-app-familia.vercel.app/demo): os dois apps lado a lado, com dados fictícios
+- [Vídeo do pitch (2:30)](https://youtu.be/Wbm43mVelio)
+- [Código-fonte no GitHub](https://github.com/matheusmissen/cuida.app)

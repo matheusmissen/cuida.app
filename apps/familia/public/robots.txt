@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cuida-app-familia.vercel.app/sitemap.xml
