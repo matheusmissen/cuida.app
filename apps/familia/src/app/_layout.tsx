@@ -72,6 +72,7 @@ function Rotas() {
       </Stack.Protected>
       <Stack.Screen name="convite" options={{ headerShown: false, title: 'Convite' }} />
       <Stack.Screen name="termos" options={{ headerShown: false, title: 'Termos de uso e privacidade' }} />
+      <Stack.Screen name="suporte" options={{ headerShown: false, title: 'Suporte' }} />
     </Stack>
   );
 }

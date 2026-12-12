@@ -58,6 +58,11 @@ export default function Ajustes() {
           </Cartao>
         )}
         <Cartao>
+          <Titulo>Suporte</Titulo>
+          <Texto suave>Dúvidas ou problemas? Fale com a equipe do Cuida por e-mail.</Texto>
+          <Botao variante="secundario" titulo="Abrir suporte" onPress={() => router.push('/suporte')} />
+        </Cartao>
+        <Cartao>
           <Titulo>Sua conta</Titulo>
           {demonstracao ? (
             <Texto suave>Esta é a conta de demonstração: ela não pode ser apagada. Sair desconecta só este aparelho.</Texto>
