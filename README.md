@@ -169,6 +169,8 @@ O microfone na web exige HTTPS, que a Vercel já fornece. O Chrome, o Edge e o S
 
 ## Dados e LGPD
 
+> **Detalhes completos em [`docs/seguranca-e-lgpd.md`](docs/seguranca-e-lgpd.md):** que dados o Cuida trata, para onde vão (Anthropic, reconhecimento de voz, web push), quem vê o quê, onde ficam os segredos, logs, exclusão e os riscos conhecidos.
+
 - **Dados sintéticos:** nenhum dado real no repositório, nos logs ou no vídeo.
 - **Consentimento do idoso** por finalidade, com histórico de cada resposta (`consentimentos_historico`). Só ele muda as permissões, pelo próprio celular.
   - Sem "mostrar para a família", só o responsável vê os dados e recebe alertas (regra `ve_saude` no banco).
@@ -176,6 +178,7 @@ O microfone na web exige HTTPS, que a Vercel já fornece. O Chrome, o Edge e o S
 - **Row Level Security** em todas as tabelas. Documentos ficam num Storage privado, visível só ao grupo de cuidado.
 - **Apagar a conta:** o familiar apaga a própria conta em Ajustes. Se for a única pessoa no grupo, os dados de quem ele cuida também são apagados; se não, a responsabilidade passa para a próxima pessoa do grupo.
 - **Guardamos só o necessário:** sem CPF, endereço ou plano de saúde. Sem venda ou compartilhamento comercial de dados de saúde.
+- **Nenhum segredo no repositório:** `scripts/checar-segredos.mjs` roda em todo push e pull request e barra arquivos `.env`, chaves privadas e chaves de servidor (`npm run checar:segredos`).
 
 ## Licença
 
