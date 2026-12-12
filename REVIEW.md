@@ -14,6 +14,9 @@ Functions em Deno, Realtime, Storage privado, pg_cron). Demo ao vivo:
 Tudo o que aparece nesses links é gerado por código deste repositório: telas em `apps/*/src`,
 página de demonstração em `apps/familia/public/demo.html`, build pelo `vercel.json` de cada app.
 
+Segurança e LGPD em detalhe (dados, integrações, segredos, logs, exclusão, riscos conhecidos):
+[`docs/seguranca-e-lgpd.md`](docs/seguranca-e-lgpd.md).
+
 ## Áreas críticas (revise com mais rigor)
 
 1. **Regras de alerta** — `packages/regras/` e `supabase/functions/_shared/`. Quem decide alerta é
@@ -40,6 +43,7 @@ página de demonstração em `apps/familia/public/demo.html`, build pelo `vercel
 ## Verificações obrigatórias em todo PR
 
 ```bash
+npm run checar:segredos   # nenhum segredo nos arquivos versionados
 npm ci
 npm test
 npm run typecheck
