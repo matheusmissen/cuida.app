@@ -25,3 +25,5 @@ Projeto da trilha Saúde e bem-estar do Hack Brasil 2026.
 - Suporte para o idoso e a família: cuida.suporte@gmail.com, com resposta em até 1 dia útil. O Cuida não substitui os serviços de emergência (SAMU 192).
 - Assinatura mensal sem fidelidade: dá para cancelar quando quiser, sem multa. Na fase de piloto, o uso é gratuito.
 - O convite para o idoso pode ir por WhatsApp, por SMS ou pelo endereço cuida-app-idoso.vercel.app, com um código de 4 números (30 minutos, uso único).
+- A IA só transforma a fala em dados; quem decide os alertas são regras testadas. As respostas da Lia passam por uma revisão que bloqueia diagnóstico, mudança de remédio e pedido de senha.
+- Em emergência, o botão "Preciso de ajuda" avisa a família na hora, mesmo com a IA fora do ar; sem internet, o app oferece ligar para o SAMU (192).
