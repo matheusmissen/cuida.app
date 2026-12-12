@@ -11,6 +11,10 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { notificacaoDeReenvio } from '../_shared/lembretes.ts';
 import { notificarUsuarios } from '../_shared/notificar.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,14 +27,15 @@ const json = (corpo: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('reenviar-lembrete', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
   const corpo = (await req.json().catch(() => null)) as { alerta_id?: string } | null;
   const alertaId = corpo?.alerta_id;
   if (!alertaId || !/^[0-9a-f-]{36}$/i.test(alertaId)) return json({ erro: 'alerta_id inválido' }, 400);
 
-  const url = Deno.env.get('SUPABASE_URL')!;
+  const url = exigir(ambiente, 'SUPABASE_URL');
   // Com o token do cuidador: a RLS só mostra alertas de pacientes de quem chamou.
-  const comoCuidador = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const comoCuidador = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
     global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
   });
@@ -43,7 +48,7 @@ Deno.serve(async (req) => {
   if (alerta.visto_em) return json({ enviadas: 0, resolvido: true });
 
   // Servidor (service role): aparelho do idoso, dose e envio.
-  const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
   const { data: paciente } = await db
     .from('pacientes')
     .select('usuario_id, nome, apelido')

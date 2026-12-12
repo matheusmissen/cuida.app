@@ -32,6 +32,10 @@ import {
 import { notificarUsuarios } from '../_shared/notificar.ts';
 import { pacientesEmSilencio } from '../_shared/silencio.ts';
 import { autorizadoComoServidor, chavesDeServidor, credenciaisRecebidas, tipoDaChave } from '../_shared/autorizacao.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const MINUTO = 60_000;
 const HORA = 60 * MINUTO;
@@ -50,6 +54,7 @@ async function carregarTempos(supabase: SupabaseClient, ids: string[]): Promise<
 }
 
 Deno.serve(async (req) => {
+  if (!ambientePronto('verificar-doses', ambiente)) return new Response(JSON.stringify(ERRO_CONFIGURACAO), { status: 503, headers: { 'Content-Type': 'application/json' } });
   const chaves = chavesDeServidor({
     serviceRole: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),
     secretKeysJson: Deno.env.get('SUPABASE_SECRET_KEYS'),
@@ -65,7 +70,7 @@ Deno.serve(async (req) => {
     });
     return new Response('Não autorizado', { status: 401 });
   }
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, chaves[0], {
+  const supabase = createClient(exigir(ambiente, 'SUPABASE_URL'), chaves[0], {
     auth: { persistSession: false },
   });
   const agora = new Date();

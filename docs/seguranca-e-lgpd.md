@@ -72,11 +72,15 @@ Ele pode mudar de ideia quando quiser em "Minha privacidade", que também mostra
 
 - **Nenhum segredo no repositório.** O `.env` está no `.gitignore`, e o `.env.example` tem só os nomes. O script `scripts/checar-segredos.mjs` roda **em todo push e pull request** (`.github/workflows/ci.yml`) e barra arquivos `.env`, chaves privadas, chaves da Anthropic, chaves secretas do Supabase, JWT com papel `service_role` e valores atribuídos a segredos no código. Ele tem testes (`scripts/checar-segredos.test.mjs`) e roda localmente com `npm run checar:segredos`.
 - A `verificar-doses` só aceita a chave de servidor (`_shared/autorizacao.ts`); é a única função com a verificação de JWT desligada, porque quem a chama é o `pg_cron`.
+- **Conferência ao iniciar** (`_shared/ambiente.ts`): no começo de cada requisição, toda Edge Function confere os segredos que declarou. Sem um **obrigatório**, ela responde 503 com uma mensagem genérica e registra no log **quais nomes** faltam, nunca os valores. Um segredo **de recurso** ausente só desliga aquele recurso e gera um aviso: o "Preciso de ajuda" grava o alerta mesmo sem a chave de servidor (só o push fica desligado), e a Lia sem `LLM_API_KEY` cai na rede de segurança de palavras-chave, que continua avisando a família. Os requisitos de cada função estão em `REQUISITOS`, com testes em `_shared/ambiente.test.ts`.
 - **Para trocar um segredo:** gere o novo valor no serviço, atualize em Supabase → Edge Functions → Secrets (ou no Vault, para o agendamento), publique de novo as funções que o usam e revogue o valor antigo. Ao trocar o par VAPID, troque também a chave pública em `packages/cliente/src/notificacoes.ts`.
 
 ## 6. Logs
 
 Os logs das Edge Functions registram só **mensagens de erro e códigos de status** (por exemplo, "web push: resposta 410"), nunca a fala do idoso, os sintomas ou o conteúdo de documentos. Quando a revisão bloqueia uma resposta da Lia, o log guarda só o **motivo** ("deu diagnóstico"), não o texto.
+
+- Erros da API da IA entram no log só com o **status e o tipo do erro** (por exemplo, "LLM 429 rate_limit_error"); o corpo da resposta fica de fora, porque pode repetir trechos do pedido (`_shared/logs.ts`).
+- **Trava automática:** o teste `_shared/logs.test.ts` lê o código de todas as Edge Functions e falha se alguma chamada de log citar variáveis que carregam fala, histórico, sintomas, documentos, memória ou respostas da IA. Ele roda no `npm test` e no CI.
 
 ## 7. Exclusão de dados
 
@@ -89,6 +93,5 @@ Estes pontos ainda não estão resolvidos no MVP e ficam registrados de propósi
 1. **Reconhecimento de voz:** a Web Speech API depende do navegador. No Chrome, o áudio costuma ser enviado aos servidores do Google para virar texto, então não é processado só no aparelho. Próximo passo: avisar isso no consentimento "conversar com a Lia" e avaliar o reconhecimento no próprio aparelho quando o navegador oferecer.
 2. **Contratos com os provedores:** formalizar os acordos de tratamento de dados com a Anthropic e o Supabase, e conferir nos termos de cada um a retenção e o uso dos dados enviados pela API, antes de usar com famílias reais.
 3. **Minimização no prompt da Lia:** avaliar enviar à IA só o necessário em cada conversa (por exemplo, as condições de saúde apenas quando relevantes para entender a fala).
-4. **Validação dos segredos ao iniciar as Edge Functions:** hoje as funções leem os segredos sem conferir se existem. A melhoria é falhar cedo, com uma mensagem clara e sem expor valores.
-5. **Relatório de impacto (RIPD):** elaborar o relatório de impacto à proteção de dados pessoais, recomendado para tratamento de dados sensíveis em escala.
-6. **Encarregado (DPO) e canal do titular:** hoje o canal é o suporte (cuida.suporte@gmail.com, resposta em até 1 dia útil). Antes do lançamento, nomear o encarregado e publicar a política de privacidade completa.
+4. **Relatório de impacto (RIPD):** elaborar o relatório de impacto à proteção de dados pessoais, recomendado para tratamento de dados sensíveis em escala.
+5. **Encarregado (DPO) e canal do titular:** hoje o canal é o suporte (cuida.suporte@gmail.com, resposta em até 1 dia útil). Antes do lançamento, nomear o encarregado e publicar a política de privacidade completa.

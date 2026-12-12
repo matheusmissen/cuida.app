@@ -14,6 +14,11 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { contarAlarmes, FERRAMENTA_LEITURA, INSTRUCOES_LEITURA, normalizarLeitura } from '../_shared/receita.ts';
 import { FERRAMENTA_PEDIDO, hojeEmBrasilia, INSTRUCOES_PEDIDO, normalizarPedido } from '../_shared/pedido.ts';
 import { ERRO_LIMITE_LEITURA, podeUsarIa } from '../_shared/limites.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+import { resumoErroLlm } from '../_shared/logs.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const MODELO = Deno.env.get('LLM_MODEL_VISAO') ?? 'claude-sonnet-5-5';
 const TAMANHO_MAXIMO = 5 * 1024 * 1024; // limite de imagem da API
@@ -38,11 +43,12 @@ function paraBase64(bytes: Uint8Array): string {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('ler-receita', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
-  const url = Deno.env.get('SUPABASE_URL')!;
+  const url = exigir(ambiente, 'SUPABASE_URL');
   const autorizacao = req.headers.get('Authorization') ?? '';
   // Cliente com o token do cuidador: o RLS garante que ele só lê documentos do seu paciente.
-  const comoFamilia = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const comoFamilia = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
     global: { headers: { Authorization: autorizacao } },
   });
@@ -64,7 +70,7 @@ Deno.serve(async (req) => {
   const ferramenta = ehPedido ? FERRAMENTA_PEDIDO : FERRAMENTA_LEITURA;
 
   // Servidor (service role): baixa o arquivo e grava a leitura, que o app não pode alterar.
-  const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
   const marcar = (status: string, leitura?: unknown) =>
     db.from('documentos').update(leitura === undefined ? { status } : { status, leitura }).eq('id', doc.id);
 
@@ -98,7 +104,7 @@ Deno.serve(async (req) => {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
-        'x-api-key': Deno.env.get('LLM_API_KEY')!,
+        'x-api-key': exigir(ambiente, 'LLM_API_KEY'),
         'anthropic-version': '2023-06-01',
         'content-type': 'application/json',
       },
@@ -119,7 +125,7 @@ Deno.serve(async (req) => {
         ],
       }),
     });
-    if (!r.ok) throw new Error(`LLM ${r.status}: ${await r.text()}`);
+    if (!r.ok) throw new Error(resumoErroLlm(r.status, await r.text()));
     const msg = await r.json();
     // deno-lint-ignore no-explicit-any
     const uso = (msg.content as any[]).find((b) => b.type === 'tool_use' && b.name === ferramenta.name);

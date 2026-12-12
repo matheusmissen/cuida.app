@@ -11,6 +11,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { avaliarRostinho } from '../../../packages/regras/src/index.ts';
 import { avisarFamilia, carregarCuidadores, nomeDoPaciente } from '../_shared/alertar.ts';
 import { destinatariosIniciais } from '../_shared/escala.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,6 +27,7 @@ const json = (corpo: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('registrar-checkin', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
   let nivel: number;
   try {
@@ -33,8 +38,8 @@ Deno.serve(async (req) => {
   if (!Number.isInteger(nivel) || nivel < 1 || nivel > 6) return json({ erro: 'nível de 1 a 6' }, 400);
 
   const autorizacao = req.headers.get('Authorization') ?? '';
-  const url = Deno.env.get('SUPABASE_URL')!;
-  const comoIdoso = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const url = exigir(ambiente, 'SUPABASE_URL');
+  const comoIdoso = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
     global: { headers: { Authorization: autorizacao } },
   });
@@ -48,7 +53,7 @@ Deno.serve(async (req) => {
   const alerta = avaliarRostinho(nivel as 1 | 2 | 3 | 4 | 5 | 6);
   if (resultado.novo_alerta && resultado.alerta_id && alerta) {
     try {
-      const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+      const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
       const { data: linha } = await db.from('alertas').select('paciente_id').eq('id', resultado.alerta_id).single();
       if (linha) {
         const cuidadores = await carregarCuidadores(db, linha.paciente_id);

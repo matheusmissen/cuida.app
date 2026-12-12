@@ -7,6 +7,10 @@
 // Se algo falhar no meio, dá para tentar de novo: cada passo pode ser repetido.
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -21,10 +25,11 @@ const BUCKETS = ['documentos', 'remedios'];
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('apagar-conta', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
-  const url = Deno.env.get('SUPABASE_URL')!;
+  const url = exigir(ambiente, 'SUPABASE_URL');
   const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
-  const anon = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { auth: { persistSession: false } });
+  const anon = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), { auth: { persistSession: false } });
   const { data: usuario } = await anon.auth.getUser(token);
   const conta = usuario?.user;
   if (!conta) return json({ erro: 'não autorizado' }, 401);
@@ -35,7 +40,7 @@ Deno.serve(async (req) => {
   const corpo = (await req.json().catch(() => null)) as { confirmacao?: string } | null;
   if (corpo?.confirmacao !== 'APAGAR') return json({ erro: 'confirmação ausente' }, 400);
 
-  const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
   try {
     const { data: apagados, error } = await db.rpc('apagar_conta', { p_usuario: uid });
     if (error) throw new Error(`apagar_conta: ${error.message}`);

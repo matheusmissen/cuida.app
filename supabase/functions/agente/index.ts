@@ -25,6 +25,11 @@ import { deLinha, paraLinha, type LinhaCheckin } from './mapeamento.ts';
 import { montarPromptSistema } from './prompt.ts';
 import { revisarResposta } from './revisao.ts';
 import { detectarSinais, mesclarSinais, temSinalDeAlerta } from './sinais.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+import { resumoErroLlm } from '../_shared/logs.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 interface Fala {
   papel: 'idoso' | 'lia';
@@ -98,11 +103,12 @@ const RESPOSTA_SEM_CONSENTIMENTO =
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('agente', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
   const autorizacao = req.headers.get('Authorization') ?? '';
-  const url = Deno.env.get('SUPABASE_URL')!;
+  const url = exigir(ambiente, 'SUPABASE_URL');
   // Cliente com o token do aparelho: respeita RLS e as funções do banco (confirmar_dose etc.).
-  const comoIdoso = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const comoIdoso = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
     global: { headers: { Authorization: autorizacao } },
   });
@@ -115,7 +121,7 @@ Deno.serve(async (req) => {
   const historico = (corpo?.historico ?? []).slice(-12);
 
   // Servidor (service role): grava check-ins e alertas.
-  const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+  const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
   const { data: paciente } = await db
     .from('pacientes')
     .select('id, nome, apelido, condicoes, limite_febre, consente_lia_em')
@@ -169,13 +175,13 @@ Deno.serve(async (req) => {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: {
-          'x-api-key': Deno.env.get('LLM_API_KEY')!,
+          'x-api-key': exigir(ambiente, 'LLM_API_KEY'),
           'anthropic-version': '2023-06-01',
           'content-type': 'application/json',
         },
         body: JSON.stringify({ model: MODELO, max_tokens: 300, system, tools: FERRAMENTAS, messages }),
       });
-      if (!r.ok) throw new Error(`LLM ${r.status}: ${await r.text()}`);
+      if (!r.ok) throw new Error(resumoErroLlm(r.status, await r.text()));
       const msg = await r.json();
       messages.push({ role: 'assistant', content: msg.content });
       // deno-lint-ignore no-explicit-any
