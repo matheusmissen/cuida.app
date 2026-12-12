@@ -11,6 +11,8 @@ Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A demonstra�
 
 Os alertas são decididos por regras testadas, nunca pela IA. Um alerta importante vai primeiro ao responsável; se ninguém agir em 15 minutos, todo o grupo é avisado. Emergências vão para todos na hora. Consentimento separado por finalidade (LGPD), dados em servidores em São Paulo, sem venda de dados.
 
+Suporte: cuida.suporte@gmail.com (resposta em até 1 dia útil). O Cuida não é um serviço de emergência: em emergência, ligue para o SAMU (192).
+
 Projeto da trilha Saúde e bem-estar do Hack Brasil 2026.
 
 ## Páginas

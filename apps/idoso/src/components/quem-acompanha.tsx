@@ -1,6 +1,6 @@
 // "Minha privacidade" (docs/PRD.md, "Dados e LGPD", item 3): quem acompanha o idoso e tirar alguém do
 // grupo. Pergunta antes de tirar; nunca deixa o grupo vazio (regra no banco e em confirmacaoTirarDoGrupo).
-import { confirmacaoTirarDoGrupo, papelParaOIdoso, type MembroParaOIdoso } from '@cuida/cliente';
+import { confirmacaoTirarDoGrupo, EMAIL_SUPORTE, papelParaOIdoso, type MembroParaOIdoso } from '@cuida/cliente';
 import { BotaoPrincipal, BotaoSecundario, Cartao, cores, fontes } from '@cuida/visual';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -73,6 +73,9 @@ export function QuemAcompanha() {
           {aviso}
         </Text>
       ) : null}
+      <Text style={estilos.texto} selectable>
+        Dúvidas? Fale com a sua família ou escreva para {EMAIL_SUPORTE}.
+      </Text>
     </View>
   );
 }

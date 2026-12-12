@@ -19,3 +19,4 @@ export * from './termos.ts';
 export * from './consultas.ts';
 export * from './conta.ts';
 export * from './voz.ts';
+export * from './suporte.ts';

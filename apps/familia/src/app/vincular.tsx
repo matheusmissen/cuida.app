@@ -2,7 +2,7 @@
 // 1. A família manda o link de instalação por WhatsApp ou SMS.
 // 2. No Cuida instalado, o idoso digita o código de 4 números que aparece aqui (passado por telefone).
 // O código vale 30 minutos e só um fica ativo por vez; a tela percebe sozinha quando o celular conectou.
-import { LINK_DO_APP_DO_IDOSO, linkDeLigacao, mensagemDeInstalacao } from '@cuida/cliente';
+import { enderecoParaMostrar, LINK_DO_APP_DO_IDOSO, linkDeLigacao, mensagemDeInstalacao } from '@cuida/cliente';
 import {
   BotaoPrincipal,
   BotaoSecundario,
@@ -66,6 +66,18 @@ export default function Conectar() {
     }
   }
 
+  async function copiarLink() {
+    try {
+      const nav = globalThis.navigator as Navigator | undefined;
+      if (Platform.OS === 'web' && nav?.clipboard) {
+        await nav.clipboard.writeText(LINK_DO_APP_DO_IDOSO);
+        setAviso('Link copiado.');
+      } else await Share.share({ message: LINK_DO_APP_DO_IDOSO });
+    } catch {
+      setAviso('Não deu para copiar. Toque e segure o endereço para copiar.');
+    }
+  }
+
   async function gerar() {
     setAviso(null);
     setGerando(true);
@@ -114,8 +126,14 @@ export default function Conectar() {
             {nome} abre o link no celular e segue o passo a passo para colocar o Cuida na tela de início.
           </Text>
           <BotaoPrincipal tamanho="familia" rotulo="Enviar link pelo WhatsApp" onPress={enviarLink} />
-          <Text style={estilos.rotulo} selectable>
-            {LINK_DO_APP_DO_IDOSO}
+          <View style={estilos.endereco}>
+            <Text style={estilos.enderecoTexto} selectable>
+              {enderecoParaMostrar(LINK_DO_APP_DO_IDOSO)}
+            </Text>
+          </View>
+          <BotaoSecundario tamanho="familia" rotulo="Copiar link" onPress={copiarLink} />
+          <Text style={estilos.rotulo}>
+            Também dá para abrir esse endereço em qualquer navegador do celular e digitar o código.
           </Text>
         </Cartao>
 
@@ -187,6 +205,16 @@ const estilos = StyleSheet.create({
   rotulo: { fontFamily: fontes.texto, fontSize: T.minimo + 1, color: cores.textoSuave },
   aviso: { fontFamily: fontes.textoNegrito, fontSize: T.texto, color: cores.primariaEscura },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  endereco: {
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: cores.borda,
+    backgroundColor: cores.fundo,
+    alignItems: 'center',
+  },
+  enderecoTexto: { fontFamily: fontes.textoNegrito, fontSize: T.texto, color: cores.texto },
   codigoCaixa: {
     gap: 4,
     padding: 16,
