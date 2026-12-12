@@ -1,0 +1,442 @@
+<!doctype html>
+<!--
+  Página de apresentação do Cuida (landing). HTML estático, sem JavaScript: crawlers de busca e de IA
+  (Googlebot, GPTBot, ClaudeBot, PerplexityBot) leem todo o conteúdo direto no HTML.
+  Endereço: https://cuida-app-familia.vercel.app/sobre (rewrite em apps/familia/vercel.json).
+  Cores e fontes da Variação E (docs/design.md). Conteúdo baseado no README e no docs/PRD.md.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cuida – Lembrete de remédios e check-in diário para idosos</title>
+    <meta
+      name="description"
+      content="O Cuida lembra os remédios, faz o check-in diário do idoso que mora sozinho e avisa a família quando algo sai do normal. Web app, sem loja de apps."
+    />
+    <link rel="canonical" href="https://cuida-app-familia.vercel.app/sobre" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="theme-color" content="#FBF8F3" />
+    <link rel="icon" href="/icones/icone-192.png" />
+    <link rel="apple-touch-icon" href="/icones/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Cuida" />
+    <meta property="og:title" content="Cuida – cuidadora virtual para idosos que moram sozinhos" />
+    <meta
+      property="og:description"
+      content="Lembra os remédios, faz o check-in diário e avisa a família quando algo sai do normal."
+    />
+    <meta property="og:url" content="https://cuida-app-familia.vercel.app/sobre" />
+    <meta property="og:image" content="https://cuida-app-familia.vercel.app/og-cuida.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cuida: cuidadora virtual para idosos que moram sozinhos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fontes sem bloquear a primeira pintura: o texto aparece na hora com a fonte do sistema. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://cuida-app-familia.vercel.app/#org",
+            "name": "Cuida",
+            "url": "https://cuida-app-familia.vercel.app/sobre",
+            "logo": "https://cuida-app-familia.vercel.app/icones/icone-512.png",
+            "sameAs": ["https://github.com/matheusmissen/cuida.app", "https://youtu.be/Wbm43mVelio"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://cuida-app-familia.vercel.app/#site",
+            "name": "Cuida",
+            "url": "https://cuida-app-familia.vercel.app/sobre",
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://cuida-app-familia.vercel.app/#org" }
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Cuida",
+            "url": "https://cuida-app-familia.vercel.app/sobre",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Android, iOS, navegador (PWA)",
+            "inLanguage": "pt-BR",
+            "description": "Cuidadora virtual para idosos que moram sozinhos: lembra os remédios com alarme e voz, faz o check-in diário com 6 rostinhos e avisa a família quando algo sai do normal.",
+            "featureList": [
+              "Check-in diário com 6 rostinhos e assistente de voz (Lia)",
+              "Alarme de remédio em tela cheia com voz e botão Tomei",
+              "Botão Preciso de ajuda que avisa a família na hora",
+              "Painel da família com remédios, check-in e alertas em tempo real",
+              "Leitura de receitas e pedidos médicos por IA, conferida pela família",
+              "Escalada de alertas: responsável primeiro, todo o grupo em 15 minutos"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "39.00",
+              "priceCurrency": "BRL",
+              "description": "Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês.",
+              "url": "https://cuida-app-familia.vercel.app/sobre#preco"
+            },
+            "audience": { "@type": "Audience", "audienceType": "Idosos que moram sozinhos e suas famílias" },
+            "publisher": { "@id": "https://cuida-app-familia.vercel.app/#org" }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "O que é o Cuida?",
+                "acceptedAnswer": { "@type": "Answer", "text": "O Cuida é uma cuidadora virtual para idosos que moram sozinhos. Ele lembra os remédios com alarme e voz, pergunta todo dia como a pessoa está e avisa a família quando algo sai do normal, como um remédio não tomado, um mal-estar ou um pedido de ajuda." }
+              },
+              {
+                "@type": "Question",
+                "name": "Quanto vai custar o Cuida?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A assinatura vai incluir o app do idoso, o app da família, a assistente de voz Lia e os alertas." }
+              },
+              {
+                "@type": "Question",
+                "name": "Precisa baixar na loja de aplicativos?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Não. O Cuida é um web app instalável (PWA): abre pelo link no navegador do celular e vai para a tela de início, no iPhone ou no Android, sem loja de apps." }
+              },
+              {
+                "@type": "Question",
+                "name": "O idoso precisa saber mexer no celular?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Não. O app do idoso tem letras grandes, botões grandes e nenhum menu. Ele entra com um código de 4 números, sem senha, e responde o check-in tocando em um rostinho ou falando com a Lia." }
+              },
+              {
+                "@type": "Question",
+                "name": "A inteligência artificial decide quando avisar a família?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Não. Quem decide os alertas é um conjunto de regras testadas, nunca a IA. A IA só transforma a fala em dados. Se ela ficar fora do ar, os alarmes, o check-in, o botão de ajuda e os alertas continuam funcionando." }
+              },
+              {
+                "@type": "Question",
+                "name": "Como ficam os dados de saúde?",
+                "acceptedAnswer": { "@type": "Answer", "text": "O idoso dá três consentimentos separados, como pede a LGPD, e pode mudar de ideia quando quiser em Minha privacidade. Os dados ficam em servidores em São Paulo, não são vendidos nem compartilhados e são apagados por completo quando a conta é excluída." }
+              },
+              {
+                "@type": "Question",
+                "name": "Como a família fica sabendo de um problema?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Por notificação no celular. Um alerta importante vai primeiro ao responsável. Se ele não agir em 15 minutos, todo o grupo de cuidado é avisado. Emergências, como um pedido de ajuda, vão para todos na hora." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --fundo: #fbf8f3;
+        --superficie: #ffffff;
+        --borda: #ddd5c8;
+        --texto: #1c2321;
+        --suave: #3e4744;
+        --primaria: #0f5e5a;
+        --primaria-escura: #0a4441;
+        --menta: #e3f2ec;
+        --menta-borda: #bfdccd;
+        --pessego: #fcebdd;
+        --pessego-borda: #f0cbae;
+        --alerta-texto: #5a2306;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html { scroll-behavior: smooth; }
+      body {
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 18px;
+        line-height: 1.55;
+      }
+      h1, h2, h3 { font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; line-height: 1.2; }
+      a { color: var(--primaria); font-weight: 700; }
+      .conteudo { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+      header.topo { padding: 16px 0; }
+      header.topo .conteudo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+      .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 24px; }
+      .marca .logo { flex: none; display: block; }
+      .botao {
+        display: inline-block; text-decoration: none; text-align: center;
+        background: var(--primaria); color: #fff; font-weight: 700; font-size: 18px;
+        padding: 14px 26px; border-radius: 999px; min-height: 52px;
+      }
+      .botao:hover, .botao:focus-visible { background: var(--primaria-escura); }
+      .botao.secundario { background: transparent; color: var(--primaria); border: 2px solid var(--primaria); }
+      .hero {
+        background: linear-gradient(135deg, #fff3d4 0%, var(--fundo) 45%, var(--menta) 100%);
+        padding: 48px 0 56px;
+      }
+      .hero h1 { font-size: clamp(32px, 5.4vw, 52px); max-width: 780px; }
+      .hero .sub { font-size: 21px; color: var(--suave); max-width: 700px; margin-top: 16px; }
+      .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+      section { padding: 56px 0; }
+      section h2 { font-size: clamp(26px, 3.6vw, 36px); margin-bottom: 18px; }
+      .resposta { background: var(--superficie); border-bottom: 1px solid var(--borda); padding: 36px 0; }
+      .resposta p { font-size: 20px; max-width: 860px; }
+      .resposta p + p { margin-top: 12px; }
+      .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+      .cartao { background: var(--superficie); border: 1px solid var(--borda); border-radius: 22px; padding: 24px; }
+      .cartao h3 { font-size: 21px; margin-bottom: 8px; }
+      .cartao p, .cartao li { color: var(--suave); }
+      .icone { width: 52px; height: 52px; border-radius: 16px; background: var(--menta); border: 1px solid var(--menta-borda); display: grid; place-items: center; margin-bottom: 14px; }
+      .icone svg { width: 28px; height: 28px; stroke: var(--primaria); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+      .lista { padding-left: 22px; }
+      .lista li + li { margin-top: 8px; }
+      .passos { counter-reset: passo; list-style: none; display: grid; gap: 14px; }
+      .passos li { counter-increment: passo; background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 18px 18px 18px 70px; position: relative; }
+      .passos li::before { content: counter(passo); position: absolute; left: 18px; top: 16px; width: 38px; height: 38px; border-radius: 50%; background: var(--primaria); color: #fff; font-weight: 700; display: grid; place-items: center; }
+      .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+      .numero { background: var(--pessego); border: 1px solid var(--pessego-borda); border-radius: 22px; padding: 22px; }
+      .numero strong { display: block; font-family: 'Nunito', system-ui, sans-serif; font-size: 34px; color: var(--alerta-texto); }
+      .faixa { background: var(--menta); }
+      .plano { max-width: 520px; margin: 0 auto; background: var(--superficie); border: 2px solid var(--primaria); border-radius: 26px; padding: 30px; text-align: center; }
+      .plano .selo { display: inline-block; background: var(--pessego); border: 1px solid var(--pessego-borda); color: var(--alerta-texto); font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: 16px; }
+      .plano .valor { font-family: 'Nunito', system-ui, sans-serif; font-weight: 800; font-size: 56px; color: var(--primaria); line-height: 1.1; margin-top: 14px; }
+      .plano .valor small { font-size: 22px; color: var(--suave); }
+      .plano .depois { color: var(--suave); margin-top: 6px; }
+      .plano ul { text-align: left; margin: 22px 0 26px; }
+      .plano .botao { width: 100%; }
+      details { background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; padding: 18px 20px; }
+      details + details { margin-top: 12px; }
+      summary { cursor: pointer; font-weight: 700; font-size: 19px; }
+      details p { margin-top: 10px; color: var(--suave); }
+      .final { text-align: center; }
+      .final p { max-width: 640px; margin: 0 auto 24px; color: var(--suave); }
+      .final .acoes { justify-content: center; }
+      footer { border-top: 1px solid var(--borda); padding: 28px 0; color: var(--suave); font-size: 16px; }
+      footer .conteudo { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+      .fonte { font-size: 15px; color: var(--suave); margin-top: 10px; }
+      @media (max-width: 560px) {
+        body { font-size: 17px; }
+        .hero { padding: 32px 0 40px; }
+        .acoes .botao { width: 100%; }
+        section { padding: 44px 0; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topo">
+      <div class="conteudo">
+        <a class="marca" href="/sobre">
+          <svg class="logo" viewBox="0 0 512 512" width="40" height="40" aria-hidden="true" focusable="false"><rect width="512" height="512" rx="112" fill="#0F5E5A"/><g transform="translate(87 113.4) scale(0.66)"><ellipse cx="256" cy="158" rx="66" ry="98" fill="#E8875A"/><ellipse cx="256" cy="158" rx="66" ry="98" fill="#FFFFFF" transform="rotate(120 256 256)"/><ellipse cx="256" cy="158" rx="66" ry="98" fill="#B9AEF0" transform="rotate(240 256 256)"/></g></svg>
+          Cuida
+        </a>
+        <a class="botao secundario" href="/">Entrar</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="conteudo">
+          <h1>Cuida: lembrete de remédios e check-in diário para idosos que moram sozinhos</h1>
+          <p class="sub">
+            Uma cuidadora virtual que fala com o idoso todos os dias e avisa a família quando algo sai do normal.
+            Funciona no celular, sem loja de apps.
+          </p>
+          <div class="acoes">
+            <a class="botao" href="/demo">Ver a demonstração</a>
+            <a class="botao secundario" href="#preco">Preço previsto</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="resposta" aria-label="O que é o Cuida">
+        <div class="conteudo">
+          <p>
+            <strong>O Cuida é um web app de cuidado para idosos que moram sozinhos e para a família que acompanha de longe.</strong>
+            No celular do idoso, ele toca o alarme na hora do remédio, pergunta todo dia como a pessoa está e deixa um botão
+            de ajuda sempre na tela. No celular da família, mostra se o remédio foi tomado e como o idoso está, e envia um alerta
+            quando algo preocupa.
+          </p>
+          <p>
+            O app do idoso tem letras e botões grandes, nenhum menu e entrada com um código de 4 números, sem senha.
+            A família recebe os avisos por notificação. Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A inteligência artificial só ajuda a entender a fala: quem decide
+            os alertas são regras testadas.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="problema">
+        <div class="conteudo">
+          <h2 id="problema">Por que o Cuida existe</h2>
+          <div class="numeros">
+            <div class="numero">
+              <strong>5,6 milhões</strong>
+              de idosos moram sozinhos no Brasil.
+            </div>
+            <div class="numero">
+              <strong>Remédio esquecido</strong>
+              é comum, e nem sempre o idoso conta à família que está mal.
+            </div>
+            <div class="numero">
+              <strong>Uma febre</strong>
+              não percebida pode virar internação para quem trata uma doença grave.
+            </div>
+          </div>
+          <p class="fonte">Fonte: IBGE, Censo 2022.</p>
+        </div>
+      </section>
+
+      <section id="como-funciona" class="faixa" aria-labelledby="titulo-funciona">
+        <div class="conteudo">
+          <h2 id="titulo-funciona">Como funciona para o idoso</h2>
+          <ol class="passos">
+            <li><strong>Instala pelo link do WhatsApp.</strong> A família manda o link, o Cuida mostra o passo a passo para colocar o app na tela de início e o idoso entra com um código de 4 números.</li>
+            <li><strong>Dá o consentimento.</strong> Três permissões separadas, cada uma com o seu “Concordo”, como pede a LGPD. Dá para mudar de ideia depois.</li>
+            <li><strong>Responde o check-in diário.</strong> “Como você está hoje?” com 6 rostinhos. Se a resposta for ruim, a assistente de voz Lia conversa para entender melhor, e ela entende frases como “tô quentinha”.</li>
+            <li><strong>Toma o remédio na hora certa.</strong> O alarme ocupa a tela, fala o nome do remédio e tem um botão grande “Tomei”.</li>
+            <li><strong>Pede ajuda com um toque.</strong> O botão “Preciso de ajuda” fica sempre na tela e avisa a família na hora, mesmo sem a IA.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="funcionalidades">
+        <div class="conteudo">
+          <h2 id="funcionalidades">O que a família acompanha</h2>
+          <div class="grade">
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18M8 15h3"/></svg></div>
+              <h3>Painel do dia</h3>
+              <p>Último check-in, remédios tomados e pendentes e alertas, em tempo real.</p>
+            </article>
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z"/><path d="M7 7l7 7"/></svg></div>
+              <h3>Remédios e receitas</h3>
+              <p>Cadastro de remédios e leitura de receitas pela IA. A família confere antes de qualquer alarme existir.</p>
+            </article>
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div>
+              <h3>Consultas e exames</h3>
+              <p>A IA lê o pedido médico e sugere a consulta. O idoso recebe lembrete no dia anterior e 3 horas antes.</p>
+            </article>
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div>
+              <h3>Alertas que escalam</h3>
+              <p>O alerta vai primeiro ao responsável. Se ninguém agir em 15 minutos, todo o grupo é avisado.</p>
+            </article>
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/></svg></div>
+              <h3>Grupo de cuidado</h3>
+              <p>Um responsável e quantos acompanhantes a família quiser, com convite por código.</p>
+            </article>
+            <article class="cartao">
+              <div class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <h3>Privacidade (LGPD)</h3>
+              <p>Dados em servidores em São Paulo, sem venda ou compartilhamento, apagados por completo ao excluir a conta.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faixa" aria-labelledby="alertas">
+        <div class="conteudo">
+          <h2 id="alertas">Quando a família é avisada</h2>
+          <div class="duas">
+            <div class="cartao">
+              <h3>Na hora, para todo o grupo</h3>
+              <ul class="lista">
+                <li>Toque em “Preciso de ajuda”.</li>
+                <li>Queda, dor no peito ou falta de ar relatadas.</li>
+                <li>Febre ou sangramento em quem trata leucemia.</li>
+                <li>24 horas sem usar o app.</li>
+              </ul>
+            </div>
+            <div class="cartao">
+              <h3>Primeiro o responsável</h3>
+              <ul class="lista">
+                <li>Remédio sem “Tomei” em 30 minutos.</li>
+                <li>Check-in sem resposta em 15 minutos.</li>
+                <li>Rostinho “Muito mal”.</li>
+                <li>Cansaço forte por 3 dias seguidos.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="fonte">Os limites clínicos, como a temperatura de febre (padrão 37,8 °C), são ajustados por paciente, com o médico.</p>
+        </div>
+      </section>
+
+      <section id="preco" aria-labelledby="titulo-preco">
+        <div class="conteudo">
+          <h2 id="titulo-preco" style="text-align:center">Preço previsto no lançamento</h2>
+          <div class="plano">
+            <span class="selo">30 dias grátis</span>
+            <p class="valor">R$ 39<small>/mês</small></p>
+            <p class="depois">Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. Durante o Hack Brasil 2026, a demonstração é gratuita.</p>
+            <ul class="lista">
+              <li>App do idoso com check-in diário, alarme de remédio e botão “Preciso de ajuda”.</li>
+              <li>App da família com painel em tempo real, remédios, receitas e consultas.</li>
+              <li>Assistente de voz Lia e leitura de receitas por IA.</li>
+              <li>Alertas por notificação com escalada para o grupo de cuidado.</li>
+            </ul>
+            <a class="botao" href="/demo">Ver a demonstração</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faq">
+        <div class="conteudo">
+          <h2 id="faq">Perguntas frequentes</h2>
+          <details open>
+            <summary>O que é o Cuida?</summary>
+            <p>O Cuida é uma cuidadora virtual para idosos que moram sozinhos. Ele lembra os remédios com alarme e voz, pergunta todo dia como a pessoa está e avisa a família quando algo sai do normal, como um remédio não tomado, um mal-estar ou um pedido de ajuda.</p>
+          </details>
+          <details>
+            <summary>Quanto vai custar o Cuida?</summary>
+            <p>Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A assinatura vai incluir o app do idoso, o app da família, a assistente de voz Lia e os alertas.</p>
+          </details>
+          <details>
+            <summary>Precisa baixar na loja de aplicativos?</summary>
+            <p>Não. O Cuida é um web app instalável (PWA): abre pelo link no navegador do celular e vai para a tela de início, no iPhone ou no Android, sem loja de apps.</p>
+          </details>
+          <details>
+            <summary>O idoso precisa saber mexer no celular?</summary>
+            <p>Não. O app do idoso tem letras grandes, botões grandes e nenhum menu. Ele entra com um código de 4 números, sem senha, e responde o check-in tocando em um rostinho ou falando com a Lia.</p>
+          </details>
+          <details>
+            <summary>A inteligência artificial decide quando avisar a família?</summary>
+            <p>Não. Quem decide os alertas é um conjunto de regras testadas, nunca a IA. A IA só transforma a fala em dados. Se ela ficar fora do ar, os alarmes, o check-in, o botão de ajuda e os alertas continuam funcionando.</p>
+          </details>
+          <details>
+            <summary>Como ficam os dados de saúde?</summary>
+            <p>O idoso dá três consentimentos separados, como pede a LGPD, e pode mudar de ideia quando quiser em “Minha privacidade”. Os dados ficam em servidores em São Paulo, não são vendidos nem compartilhados e são apagados por completo quando a conta é excluída.</p>
+          </details>
+          <details>
+            <summary>Como a família fica sabendo de um problema?</summary>
+            <p>Por notificação no celular. Um alerta importante vai primeiro ao responsável. Se ele não agir em 15 minutos, todo o grupo de cuidado é avisado. Emergências, como um pedido de ajuda, vão para todos na hora.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="final faixa" aria-labelledby="cta">
+        <div class="conteudo">
+          <h2 id="cta">Veja o Cuida funcionando</h2>
+          <p>Os dois apps lado a lado, com dados fictícios, direto no navegador. Não precisa instalar nada.</p>
+          <div class="acoes">
+            <a class="botao" href="/demo">Ver a demonstração</a>
+            <a class="botao secundario" href="https://youtu.be/Wbm43mVelio">Assistir ao vídeo (2:30)</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="conteudo">
+        <span>Cuida · Projeto da trilha Saúde e bem-estar do Hack Brasil 2026</span>
+        <span><a href="https://github.com/matheusmissen/cuida.app">Código aberto no GitHub</a> · <a href="/termos">Termos</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
