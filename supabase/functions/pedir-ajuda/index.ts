@@ -11,6 +11,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { pedidoDeAjuda } from '../../../packages/regras/src/index.ts';
 import { avisarFamilia, carregarCuidadores, nomeDoPaciente } from '../_shared/alertar.ts';
 import { destinatariosIniciais } from '../_shared/escala.ts';
+import { ambientePronto, ERRO_CONFIGURACAO, exigir } from '../_shared/ambiente.ts';
+
+/** Lê variáveis de ambiente; os segredos são conferidos por `ambientePronto` (_shared/ambiente.ts). */
+const ambiente = (nome: string) => Deno.env.get(nome);
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -23,12 +27,13 @@ const json = (corpo: unknown, status = 200) =>
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST') return json({ erro: 'use POST' }, 405);
+  if (!ambientePronto('pedir-ajuda', ambiente)) return json(ERRO_CONFIGURACAO, 503);
 
   const autorizacao = req.headers.get('Authorization') ?? '';
-  const url = Deno.env.get('SUPABASE_URL')!;
+  const url = exigir(ambiente, 'SUPABASE_URL');
 
   // Com o token do aparelho: a função do banco descobre a paciente pelo usuário do aparelho.
-  const comoIdoso = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+  const comoIdoso = createClient(url, exigir(ambiente, 'SUPABASE_ANON_KEY'), {
     auth: { persistSession: false },
     global: { headers: { Authorization: autorizacao } },
   });
@@ -42,7 +47,7 @@ Deno.serve(async (req) => {
   // Push só no primeiro toque; toques repetidos em 2 minutos reaproveitam o mesmo alerta.
   if (resultado.novo) {
     try {
-      const db = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+      const db = createClient(url, exigir(ambiente, 'SUPABASE_SERVICE_ROLE_KEY'), { auth: { persistSession: false } });
       const { data: paciente } = await db
         .from('alertas')
         .select('paciente_id')
