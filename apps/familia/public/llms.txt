@@ -19,3 +19,9 @@ Projeto da trilha Saúde e bem-estar do Hack Brasil 2026.
 - [Demonstração](https://cuida-app-familia.vercel.app/demo): os dois apps lado a lado, com dados fictícios
 - [Vídeo do pitch (2:30)](https://youtu.be/Wbm43mVelio)
 - [Código-fonte no GitHub](https://github.com/matheusmissen/cuida.app)
+
+## Suporte e assinatura
+
+- Suporte para o idoso e a família: cuida.suporte@gmail.com, com resposta em até 1 dia útil. O Cuida não substitui os serviços de emergência (SAMU 192).
+- Assinatura mensal sem fidelidade: dá para cancelar quando quiser, sem multa. Na fase de piloto, o uso é gratuito.
+- O convite para o idoso pode ir por WhatsApp, por SMS ou pelo endereço cuida-app-idoso.vercel.app, com um código de 4 números (30 minutos, uso único).

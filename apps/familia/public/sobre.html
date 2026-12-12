@@ -55,7 +55,16 @@
             "name": "Cuida",
             "url": "https://cuida-app-familia.vercel.app/sobre",
             "logo": "https://cuida-app-familia.vercel.app/icones/icone-512.png",
-            "sameAs": ["https://github.com/matheusmissen/cuida.app", "https://youtu.be/Wbm43mVelio"]
+            "sameAs": [
+              "https://github.com/matheusmissen/cuida.app",
+              "https://youtu.be/Wbm43mVelio"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "cuida.suporte@gmail.com",
+              "availableLanguage": "pt-BR"
+            }
           },
           {
             "@type": "WebSite",
@@ -63,7 +72,9 @@
             "name": "Cuida",
             "url": "https://cuida-app-familia.vercel.app/sobre",
             "inLanguage": "pt-BR",
-            "publisher": { "@id": "https://cuida-app-familia.vercel.app/#org" }
+            "publisher": {
+              "@id": "https://cuida-app-familia.vercel.app/#org"
+            }
           },
           {
             "@type": "WebApplication",
@@ -88,8 +99,13 @@
               "description": "Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês.",
               "url": "https://cuida-app-familia.vercel.app/sobre#preco"
             },
-            "audience": { "@type": "Audience", "audienceType": "Idosos que moram sozinhos e suas famílias" },
-            "publisher": { "@id": "https://cuida-app-familia.vercel.app/#org" }
+            "audience": {
+              "@type": "Audience",
+              "audienceType": "Idosos que moram sozinhos e suas famílias"
+            },
+            "publisher": {
+              "@id": "https://cuida-app-familia.vercel.app/#org"
+            }
           },
           {
             "@type": "FAQPage",
@@ -97,37 +113,90 @@
               {
                 "@type": "Question",
                 "name": "O que é o Cuida?",
-                "acceptedAnswer": { "@type": "Answer", "text": "O Cuida é uma cuidadora virtual para idosos que moram sozinhos. Ele lembra os remédios com alarme e voz, pergunta todo dia como a pessoa está e avisa a família quando algo sai do normal, como um remédio não tomado, um mal-estar ou um pedido de ajuda." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O Cuida é uma cuidadora virtual para idosos que moram sozinhos. Ele lembra os remédios com alarme e voz, pergunta todo dia como a pessoa está e avisa a família quando algo sai do normal, como um remédio não tomado, um mal-estar ou um pedido de ajuda."
+                }
               },
               {
                 "@type": "Question",
                 "name": "Quanto vai custar o Cuida?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A assinatura vai incluir o app do idoso, o app da família, a assistente de voz Lia e os alertas." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Preço previsto no lançamento: 30 dias grátis, depois R$ 39/mês. A assinatura vai incluir o app do idoso, o app da família, a assistente de voz Lia e os alertas."
+                }
               },
               {
                 "@type": "Question",
                 "name": "Precisa baixar na loja de aplicativos?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Não. O Cuida é um web app instalável (PWA): abre pelo link no navegador do celular e vai para a tela de início, no iPhone ou no Android, sem loja de apps." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. O Cuida é um web app instalável (PWA): abre pelo link no navegador do celular e vai para a tela de início, no iPhone ou no Android, sem loja de apps."
+                }
               },
               {
                 "@type": "Question",
                 "name": "O idoso precisa saber mexer no celular?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Não. O app do idoso tem letras grandes, botões grandes e nenhum menu. Ele entra com um código de 4 números, sem senha, e responde o check-in tocando em um rostinho ou falando com a Lia." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. O app do idoso tem letras grandes, botões grandes e nenhum menu. Ele entra com um código de 4 números, sem senha, e responde o check-in tocando em um rostinho ou falando com a Lia."
+                }
               },
               {
                 "@type": "Question",
                 "name": "A inteligência artificial decide quando avisar a família?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Não. Quem decide os alertas é um conjunto de regras testadas, nunca a IA. A IA só transforma a fala em dados. Se ela ficar fora do ar, os alarmes, o check-in, o botão de ajuda e os alertas continuam funcionando." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Não. Quem decide os alertas é um conjunto de regras testadas, nunca a IA. A IA só transforma a fala em dados. Se ela ficar fora do ar, os alarmes, o check-in, o botão de ajuda e os alertas continuam funcionando."
+                }
               },
               {
                 "@type": "Question",
                 "name": "Como ficam os dados de saúde?",
-                "acceptedAnswer": { "@type": "Answer", "text": "O idoso dá três consentimentos separados, como pede a LGPD, e pode mudar de ideia quando quiser em Minha privacidade. Os dados ficam em servidores em São Paulo, não são vendidos nem compartilhados e são apagados por completo quando a conta é excluída." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "O idoso dá três consentimentos separados, como pede a LGPD, e pode mudar de ideia quando quiser em Minha privacidade. Os dados ficam em servidores em São Paulo, não são vendidos nem compartilhados e são apagados por completo quando a conta é excluída."
+                }
               },
               {
                 "@type": "Question",
                 "name": "Como a família fica sabendo de um problema?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Por notificação no celular. Um alerta importante vai primeiro ao responsável. Se ele não agir em 15 minutos, todo o grupo de cuidado é avisado. Emergências, como um pedido de ajuda, vão para todos na hora." }
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Por notificação no celular. Um alerta importante vai primeiro ao responsável. Se ele não agir em 15 minutos, todo o grupo de cuidado é avisado. Emergências, como um pedido de ajuda, vão para todos na hora."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Dá para cancelar a assinatura?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. O Cuida vai funcionar por assinatura mensal, com 30 dias grátis para começar. Não tem fidelidade: a família pode cancelar quando quiser, sem multa. Hoje, na fase de piloto, o uso é gratuito e ainda não há cobrança."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Dá para entrar no app sem usar o WhatsApp?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. O WhatsApp é só um dos jeitos de enviar o convite. A família também pode copiar a mensagem e mandar por SMS, ou passar o endereço cuida-app-idoso.vercel.app, que abre em qualquer navegador do celular. Lá, o idoso digita o código de 4 números, que vale por 30 minutos e só pode ser usado uma vez. O idoso não precisa de senha; a família entra com e-mail e senha."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "O que acontece quando há vários problemas ao mesmo tempo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cada problema gera o seu próprio alerta, com o seu próprio tempo. Vermelho (risco, como um pedido de ajuda, uma queda ou febre em quem trata leucemia): avisa todo o grupo da família na hora. Laranja (por exemplo, remédio sem confirmação ou check-in sem resposta): avisa primeiro o responsável e, se ninguém agir em 15 minutos, avisa o grupo. Amarelo: fica só no painel, sem notificação."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Existe suporte para o idoso e a família?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sim. A família e o idoso podem escrever para cuida.suporte@gmail.com, e a resposta chega em até 1 dia útil. O Cuida não substitui os serviços de emergência: em uma emergência, ligue para o SAMU (192)."
+                }
               }
             ]
           }
@@ -417,6 +486,22 @@
             <summary>Como a família fica sabendo de um problema?</summary>
             <p>Por notificação no celular. Um alerta importante vai primeiro ao responsável. Se ele não agir em 15 minutos, todo o grupo de cuidado é avisado. Emergências, como um pedido de ajuda, vão para todos na hora.</p>
           </details>
+          <details>
+            <summary>Dá para cancelar a assinatura?</summary>
+            <p>Sim. O Cuida vai funcionar por assinatura mensal, com 30 dias grátis para começar. Não tem fidelidade: a família pode cancelar quando quiser, sem multa. Hoje, na fase de piloto, o uso é gratuito e ainda não há cobrança.</p>
+          </details>
+          <details>
+            <summary>Dá para entrar no app sem usar o WhatsApp?</summary>
+            <p>Sim. O WhatsApp é só um dos jeitos de enviar o convite. A família também pode copiar a mensagem e mandar por SMS, ou passar o endereço cuida-app-idoso.vercel.app, que abre em qualquer navegador do celular. Lá, o idoso digita o código de 4 números, que vale por 30 minutos e só pode ser usado uma vez. O idoso não precisa de senha; a família entra com e-mail e senha.</p>
+          </details>
+          <details>
+            <summary>O que acontece quando há vários problemas ao mesmo tempo?</summary>
+            <p>Cada problema gera o seu próprio alerta, com o seu próprio tempo. Vermelho (risco, como um pedido de ajuda, uma queda ou febre em quem trata leucemia): avisa todo o grupo da família na hora. Laranja (por exemplo, remédio sem confirmação ou check-in sem resposta): avisa primeiro o responsável e, se ninguém agir em 15 minutos, avisa o grupo. Amarelo: fica só no painel, sem notificação.</p>
+          </details>
+          <details>
+            <summary>Existe suporte para o idoso e a família?</summary>
+            <p>Sim. A família e o idoso podem escrever para <a href="mailto:cuida.suporte@gmail.com">cuida.suporte@gmail.com</a>, e a resposta chega em até 1 dia útil. O Cuida não substitui os serviços de emergência: em uma emergência, ligue para o SAMU (192).</p>
+          </details>
         </div>
       </section>
 
@@ -435,7 +520,7 @@
     <footer>
       <div class="conteudo">
         <span>Cuida · Projeto da trilha Saúde e bem-estar do Hack Brasil 2026</span>
-        <span><a href="https://github.com/matheusmissen/cuida.app">Código aberto no GitHub</a> · <a href="/termos">Termos</a></span>
+        <span><a href="https://github.com/matheusmissen/cuida.app">Código aberto no GitHub</a> · <a href="/termos">Termos</a> · <a href="mailto:cuida.suporte@gmail.com">Suporte: cuida.suporte@gmail.com</a></span>
       </div>
     </footer>
   </body>
