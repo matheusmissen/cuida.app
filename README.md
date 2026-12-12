@@ -100,7 +100,7 @@ supabase/
 
 ```bash
 npm install
-npm test            # 289 testes: motor de regras, lógica dos apps e das Edge Functions
+npm test            # 293 testes: motor de regras, lógica dos apps e das Edge Functions
 npm run typecheck   # tipos dos dois apps e das Edge Functions
 ```
 
